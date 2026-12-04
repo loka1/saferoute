@@ -1,0 +1,111 @@
+{
+  "schema": "saferoute.metadata.v1",
+  "demo": true,
+  "version": "2026.12.03",
+  "trained_at": "2026-12-03T16:31:27.006361+00:00",
+  "rows": {
+    "total": 60000,
+    "fit": 36182,
+    "calibration": 11958,
+    "test": 11860
+  },
+  "years": {
+    "fit": [
+      2021,
+      2022,
+      2023
+    ],
+    "calibration": [
+      2024
+    ],
+    "test": [
+      2025
+    ]
+  },
+  "all_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "ksi_rate": 0.3578,
+  "metrics": {
+    "test": {
+      "n": 11860,
+      "base_rate": 0.3598,
+      "threshold": 0.29,
+      "recall": 0.8317,
+      "precision": 0.4183,
+      "f1": 0.5566,
+      "roc_auc": 0.6613,
+      "pr_auc": 0.5198,
+      "brier": 0.2131,
+      "confusion": {
+        "tn": 2657,
+        "fp": 4936,
+        "fn": 718,
+        "tp": 3549
+      }
+    },
+    "calibration": {
+      "n": 11958,
+      "base_rate": 0.3675,
+      "threshold": 0.29,
+      "recall": 0.8166,
+      "precision": 0.4259,
+      "f1": 0.5598,
+      "roc_auc": 0.6492,
+      "pr_auc": 0.5128,
+      "brier": 0.2174,
+      "confusion": {
+        "tn": 2728,
+        "fp": 4836,
+        "fn": 806,
+        "tp": 3588
+      }
+    }
+  },
+  "comparison": {
+    "random_forest": {
+      "pr_auc": 0.5211,
+      "roc_auc": 0.6611,
+      "note": "benchmark only - not exported to the runtime artifact"
+    },
+    "lightgbm": {
+      "skipped": "lightgbm is not installed (optional)"
+    }
+  },
+  "features": {
+    "inputs": [
+      "hour",
+      "day_of_week",
+      "transport_mode",
+      "age_band",
+      "light_conditions",
+      "weather_conditions",
+      "road_surface_conditions",
+      "road_type",
+      "junction_detail",
+      "speed_limit"
+    ],
+    "terms": 46,
+    "excluded_leakage": [
+      "number_of_casualties",
+      "casualty_class",
+      "did_police_officer_attend_scene_of_collision",
+      "enhanced_severity",
+      "severity (the target)"
+    ]
+  },
+  "environment": {
+    "python": "3.10.19",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6"
+  },
+  "dataset": {
+    "source": "demo:60000 rows, seed 20261203",
+    "sha256": "be0f78a320d5e2f06b27e5d2652aa95b160279924967aa0262852c30ca31200b",
+    "seconds": 2.99
+  }
+}

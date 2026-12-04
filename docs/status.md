@@ -26,6 +26,8 @@ Backend, ML runtime, admin panel and the Flutter app are all written. What is *v
 | CI | workflows committed, first run after `scripts\gh-setup.cmd` | GitHub Actions |
 | Live smoke | **SMOKE OK — 17 checks** against a running server | `scripts/smoke.py` |
 | Admin pages | 13 pages + all nav links render `200` (cookie + CSRF login) | manual crawl |
+| Real-data model | **trained on 513 801 STATS19 rows (2021-2025)**: fit 2021-23, calib 2024, test 2025 — recall 0.787, precision 0.286, pr_auc 0.329, roc_auc 0.581; artifact loads in the engine | `ml/train_severity.py`, `metadata.json` |
+| Real-data downloader | 5 years fetched, 14 required columns verified, sha256 printed | `scripts/fetch_stats19.py` |
 
 > Honest note: both sides were executed here — backend against a real SQLite + live server, mobile
 > through `flutter analyze`, `flutter test --coverage` and an `assembleDebug` APK build. What was
@@ -86,12 +88,17 @@ the same palette, and all 13 pages were smoke-tested.
   `flutter create --platforms=ios --project-name saferoute .` on a Mac.
 - Flutter 3.50 deprecates `package:flutter/material.dart` in favour of `material_ui`; we stay on the
   classic import and silence that single lint, so the app still builds on Flutter >= 3.22.
-- **Demo-trained artifact.** `backend/models/severity_ksi.json` is fitted on the synthetic generator
-  (`demo: true`, 60 k rows). Numbers look plausible but prove nothing about real roads — retrain on
-  STATS19 before showing it to anyone. Same for the seeded hotspots.
+- **Demo-trained artifact, replaced.** `backend/models/severity_ksi.json` is now version
+  `2026.12.4-real`, fitted on DfT STATS19 2021-2025 (`demo: false`). The synthetic artifact it
+  replaced is archived in `backend/models/archive/`. The seeded hotspots are still demo data.
+- Real model quality is honest but modest: pr_auc 0.329 at a 0.262 base rate (≈ 1.25× lift), recall
+  0.787 at precision 0.286. Good for ranking, weak for individual decisions — see
+  `docs/08-dataset-and-retraining.md` §6.
+- `transport_mode` is constant `car` in the committed model — no vehicle table was joined.
 - Routing is a deterministic planner over the seeded graph, not a real road network; OpenRouteService
   is the documented swap.
-- No real STATS19 CSVs in the repo (git-ignored); `ml/dataset.py` downloads nothing by itself.
+- No real STATS19 CSVs in the repo (git-ignored); `ml/dataset.py` downloads nothing by itself —
+  `scripts/fetch_stats19.py` does, or take the `stats19-2021-2025` release asset.
 - Push notifications (FCM), background drive mode and offline maps are out of scope for v1.
 - `/ai/explain` is proven only against the mocked client; no OpenRouter key was used here.
 
@@ -100,6 +107,8 @@ the same palette, and all 13 pages were smoke-tested.
 1. Owner: `scripts\gh-setup.cmd` → repo, labels, 16 issues.
 2. Owner: backend venv → `pytest --cov` → `ruff check` → `black --check`.
 3. Owner: `ml\train_severity.py` on real CSVs → `flask model-reload` → compare `metadata.json`.
+   *(Done — DfT 2021-2025, artifact 2026.12.4-real. Left: join the vehicle table so `transport_mode`
+   is real, and retrain after adding the features you want.)*
 4. Owner: `flutter pub get` → `flutter test --coverage` → fix the first analyzer pass → run on emulator.
 5. Owner: first CI run, then demo with `scripts\demo.cmd`.
 

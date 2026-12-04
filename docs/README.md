@@ -17,10 +17,11 @@ Database: SQLite only. ML: local scikit-learn artifact + hotspot GeoJSON. AI tex
 4. [05-data-model.md](05-data-model.md) — 18 tables and their rules
 5. [06-api-reference.md](06-api-reference.md) — endpoints, envelopes, errors
 6. [features/README.md](features/README.md) — one page per feature
-7. [01-installation.md](01-installation.md) · [02-configuration.md](02-configuration.md) — run it
-8. [testing/strategy.md](testing/strategy.md) · [workflow/process.md](workflow/process.md) — verified and shipped
-9. [status.md](status.md) · [changelog.md](changelog.md) — where we are now
-10. [demo-script.md](demo-script.md) — the client demo and fallbacks
+7. [08-dataset-and-retraining.md](08-dataset-and-retraining.md) — where the accident data comes from, how to retrain, what the metrics mean
+8. [01-installation.md](01-installation.md) · [02-configuration.md](02-configuration.md) — run it
+9. [testing/strategy.md](testing/strategy.md) · [workflow/process.md](workflow/process.md) — verified and shipped
+10. [status.md](status.md) · [changelog.md](changelog.md) — where we are now
+11. [demo-script.md](demo-script.md) — the client demo and fallbacks
 
 ## Index
 
@@ -34,6 +35,7 @@ Database: SQLite only. ML: local scikit-learn artifact + hotspot GeoJSON. AI tex
 | [05-data-model.md](05-data-model.md) | All SQLite tables, state machines, seed |
 | [06-api-reference.md](06-api-reference.md) | `/api/v1` endpoints, auth, errors |
 | [07-roadmap.md](07-roadmap.md) | Milestones M0–M13 and order of work |
+| [08-dataset-and-retraining.md](08-dataset-and-retraining.md) | STATS19 source, retraining commands, real-model metrics, what is defensible in a write-up |
 | [issues.md](issues.md) | GitHub issue index |
 | [mobile/README.md](mobile/README.md) | Flutter structure, 26 routes, l10n, commands |
 | [features/](features/) | One page per feature (14) |
@@ -52,7 +54,7 @@ Database: SQLite only. ML: local scikit-learn artifact + hotspot GeoJSON. AI tex
 | Admin panel | Flask + Jinja, cookie session + CSRF |
 | API | Flask, `/api/v1`, JWT access + refresh, OpenAPI 3 |
 | Database | SQLite only |
-| ML | local artifact `backend/models/severity_ksi.json`, hotspots `backend/data/hotspots.geojson` |
+| ML | local artifact `backend/models/severity_ksi.json` (version 2026.12.4-real, trained on DfT STATS19 2021-2025), hotspots `backend/data/hotspots.geojson` |
 | AI text | OpenRouter `openrouter/free`, backend only, template fallback |
 | Payments | none |
 | Screens | 26, each in EN and AR |

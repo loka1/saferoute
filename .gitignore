@@ -46,3 +46,6 @@ desktop.ini
 # --- agent scratch ---
 *.log
 tmp/
+
+# --- training data (raw STATS19 is never committed - agent.md 1.2) ---
+data/*.csv
