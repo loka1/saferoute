@@ -34,14 +34,37 @@ python -m venv .venv
 rem 1) instant demo model (synthetic data, ~20 seconds)
 .venv\Scripts\python train_severity.py --demo --demo-rows 60000
 
-rem 2) real model from STATS19 CSVs (download from gov.uk / DfT)
+rem 2) real model from STATS19 CSVs (the downloader lives in scripts\, stdlib only)
+cd ..
+python scripts\fetch_stats19.py
+cd ml
 .venv\Scripts\python train_severity.py ^
-  --collisions ..\data\dft-road-collisions-2025.csv ^
-  --version 2026.12.1
+  --collisions ..\data\stats19-collisions-2021-2025.csv ^
+  --version 2026.12.4-real
 
 cd ..\backend
 .venv\Scripts\python -m flask --app run.py model-reload
 ```
+
+## Verified on real data (2026-12-04)
+
+513 801 collisions, 2021-2025; fit 2021-23 / calibrate 2024 / test 2025; runtime ~50 s.
+
+| | demo (`--demo`, 60 k) | real STATS19 (513 k) |
+|---|---|---|
+| test pr_auc | 0.5198 | **0.3287** |
+| test roc_auc | 0.6613 | 0.5809 |
+| recall @ tuned threshold | 0.8317 | 0.7873 |
+| precision | 0.4183 | 0.2855 |
+| brier | 0.2131 | 0.1903 |
+| threshold | 0.29 | 0.22 |
+
+The real model is the committed artifact; the demo one is archived under
+`backend/models/archive/`. Full write-up: [`../docs/08-dataset-and-retraining.md`](../docs/08-dataset-and-retraining.md).
+
+Known limitation of the committed run: `prepare()` passes no vehicle CSV, so `transport_mode` is
+`car` for every row. Call `dataset.load_stats19(collisions_csv, vehicle_csv)` yourself (or add a
+`--vehicle` flag) if you want the real mode mix.
 
 ## Rules baked into the pipeline
 

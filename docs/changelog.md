@@ -4,6 +4,19 @@ User-visible changes, newest first. Link the issue and PR.
 
 ## Unreleased
 
+- **feat(ml)**: the served severity model is now **trained on real DfT STATS19 data** — 513 801
+  collisions, 2021-2025 (fit 2021-23, calibrate 2024, test 2025). `backend/models/severity_ksi.json`
+  is version `2026.12.4-real`, `demo: false`: recall 0.787, precision 0.286, pr_auc 0.329,
+  roc_auc 0.581 on the 2025 hold-out. The synthetic artifact it replaced is kept in
+  `backend/models/archive/`. New page: `docs/08-dataset-and-retraining.md`.
+- **fix(ml)**: `ml/dataset.py` used `DatetimeIndex.isoweekday()`, which does not exist in pandas 2.x,
+  so the STATS19 loader crashed before training — now `dt.weekday + 1` (identical ISO numbering).
+- **feat(scripts)**: `scripts/fetch_stats19.py` — stdlib downloader that concatenates the five DfT
+  collision CSVs, verifies the 14 required columns and prints the sha256. The 94 MB file itself is a
+  release asset (`stats19-2021-2025`), never a git blob (agent.md §1.2).
+- **docs**: `data/README.md` (dataset provenance, licence, checksum) and the dataset/retraining page,
+  including the tool-by-tool survey of Hugging Face and GitHub that ruled both out.
+
 - **feat(mobile)**: pixel-parity pass — the app now draws edge to edge and every page starts on
   the mockup's 54px rhythm, so screens no longer sit ~24px high; the map painter gained the four
   radial hotspot glows from the mockups; block structure now measures **0.94 mean, 48/52 renders

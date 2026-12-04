@@ -45,23 +45,37 @@ Smoke test against the running server: `python scripts\smoke.py` (stdlib, prints
 ## Documentation
 
 - [`docs/README.md`](docs/README.md) — index: product, architecture, data model, API
+- [`docs/08-dataset-and-retraining.md`](docs/08-dataset-and-retraining.md) — dataset, retraining, metrics
 - [`agent.md`](agent.md) — the rules this repo is built by (read before changing anything)
 - [`docs/status.md`](docs/status.md) — what is verified and what is not
 - [`INTAKE.md`](INTAKE.md) — the agreed scope in one page
 
 ## Model
 
-`backend/models/severity_ksi.json` ships **demo-trained** (synthetic data, `demo: true`) so the app
-runs out of the box. Train a real one before trusting the numbers:
+`backend/models/severity_ksi.json` is version **`2026.12.4-real`**: fitted on **513 801 real DfT
+STATS19 collisions, 2021-2025** (fit 2021-23, calibrate 2024, test 2025), `demo: false`. On the 2025
+hold-out it scores recall 0.787, precision 0.286, pr_auc 0.329, roc_auc 0.581 at threshold 0.22.
+Honest reading of those numbers: [`docs/08-dataset-and-retraining.md`](docs/08-dataset-and-retraining.md).
+
+The synthetic artifact it replaced (60 k demo rows) is archived in `backend/models/archive/`. Retrain:
 
 ```cmd
+rem 1) training data - 5 years, ~95 MB, public + no key (~40 s)
+python scripts\fetch_stats19.py
+
+rem 2) fit + calibrate + export
 cd ml
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements-ml.txt
-.venv\Scripts\python train_severity.py --collisions ..\data\dft-road-collisions-2025.csv
+.venv\Scripts\python train_severity.py --collisions ..\data\stats19-collisions-2021-2025.csv --version 2026.12.4-real
+
+rem 3) serve it
+cd ..\backend
+.venv\Scripts\python -m flask --app run.py model-reload
 ```
 
-See [`ml/README.md`](ml/README.md).
+The CSV is never committed (`agent.md` §1.2); `scripts/fetch_stats19.py` rebuilds it, or take the
+`stats19-2021-2025` release asset. See [`ml/README.md`](ml/README.md) and [`data/README.md`](data/README.md).
 
 ## Honest state of the code
 
