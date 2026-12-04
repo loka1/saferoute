@@ -218,10 +218,10 @@ built from a near-linear formula is easy, real roads are not.
 
 | Thing | Location |
 |---|---|
-| Training CSV (94 MB, 513 801 rows) | `data/stats19-collisions-2021-2025.csv` — **git-ignored**, see `data/README.md` |
-| Published copy | GitHub Release `stats19-2021-2025` (asset `stats19-collisions-2021-2025.csv`) |
-| sha256 | `df0a4c5433fc64dd025ba45b449e98b78e2d47b693bcaa05a5d0f8c5919fb8dd` |
-| Downloader | `scripts/fetch_stats19.py` (stdlib only) |
+| Training CSV (93 MiB, 513 801 rows) | `data/stats19-collisions-2021-2025.csv` — **git-ignored**, see `data/README.md` |
+| Published copy | GitHub Release [`stats19-2021-2025`](https://github.com/loka1/saferoute/releases/tag/stats19-2021-2025), asset `stats19-collisions-2021-2025.csv` (97 669 586 bytes) |
+| sha256 | `df0a4c5433fc64dd025ba45b449e98b78e2d47b693bcaa05a5d0f8c5919fb8dd` — a fresh `scripts/fetch_stats19.py` run reproduces it byte for byte |
+| Downloader | `scripts/fetch_stats19.py` (stdlib only, ~60 s for five years) |
 
 `agent.md` §1.2 forbids committing raw STATS19 CSVs, so the file is a release asset, not a git blob.
 Model artifacts (8 KB) *are* committed — that is how a clean clone predicts without pandas.

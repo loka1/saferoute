@@ -5,7 +5,7 @@ The CSV is **git-ignored on purpose** (`agent.md` §1.2: raw STATS19 is never co
 
 | File | Rows | Size | sha256 |
 |---|---|---|---|
-| `stats19-collisions-2021-2025.csv` | 513 801 | 94 MB | `df0a4c5433fc64dd025ba45b449e98b78e2d47b693bcaa05a5d0f8c5919fb8dd` |
+| `stats19-collisions-2021-2025.csv` | 513 801 | 93 MiB / 97 669 586 B | `df0a4c5433fc64dd025ba45b449e98b78e2d47b693bcaa05a5d0f8c5919fb8dd` |
 
 ## Get it
 
@@ -16,6 +16,9 @@ python scripts\fetch_stats19.py
 rem option B - the exact file the committed model was trained on
 gh release download stats19-2021-2025 -p stats19-collisions-2021-2025.csv -D data
 ```
+
+Release: <https://github.com/loka1/saferoute/releases/tag/stats19-2021-2025> (the rebuild from DfT
+is byte-identical: same header order, same year order, same sha256).
 
 Source: `https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-YYYY.csv`
 (© Crown copyright, Department for Transport, Open Government Licence v3.0).
