@@ -1,16 +1,16 @@
 {
   "schema": "saferoute.severity.v1",
-  "version": "2026.12.03",
+  "version": "2026.12.4-real",
   "algorithm": "logistic_regression",
   "target": "ksi",
-  "trained_at": "2026-12-03T16:31:27.006361+00:00",
-  "intercept": 0.178959,
+  "trained_at": "2026-12-04T17:12:54.478430+00:00",
+  "intercept": -0.107924,
   "calibration": {
     "method": "platt",
-    "a": 0.933694,
-    "b": -0.536014
+    "a": 0.967915,
+    "b": -1.102014
   },
-  "threshold": 0.29,
+  "threshold": 0.22,
   "years": {
     "fit": [
       2021,
@@ -29,344 +29,344 @@
       "feature": "hour",
       "kind": "cyclic",
       "period": 24,
-      "w_sin": 0.019898,
-      "w_cos": 0.119294,
+      "w_sin": 0.01257,
+      "w_cos": 0.105915,
       "missing_weight": 0.0
     },
     {
       "feature": "day_of_week",
       "kind": "categorical",
       "value": 1,
-      "weight": 0.037244,
+      "weight": -0.047196,
       "else_weight": 0.0
     },
     {
       "feature": "day_of_week",
       "kind": "categorical",
       "value": 2,
-      "weight": -0.03284,
+      "weight": -0.080165,
       "else_weight": 0.0
     },
     {
       "feature": "day_of_week",
       "kind": "categorical",
       "value": 3,
-      "weight": 0.057405,
+      "weight": -0.060919,
       "else_weight": 0.0
     },
     {
       "feature": "day_of_week",
       "kind": "categorical",
       "value": 4,
-      "weight": 0.068627,
+      "weight": -0.05454,
       "else_weight": 0.0
     },
     {
       "feature": "day_of_week",
       "kind": "categorical",
       "value": 5,
-      "weight": 0.021927,
+      "weight": -0.043059,
       "else_weight": 0.0
     },
     {
       "feature": "day_of_week",
       "kind": "categorical",
       "value": 6,
-      "weight": 0.01548,
+      "weight": 0.074503,
       "else_weight": 0.0
     },
     {
       "feature": "day_of_week",
       "kind": "categorical",
       "value": 7,
-      "weight": 0.009796,
+      "weight": 0.103649,
       "else_weight": 0.0
     },
     {
       "feature": "transport_mode",
       "kind": "categorical",
       "value": "car",
-      "weight": -0.398324,
+      "weight": -0.107727,
       "else_weight": 0.0
     },
     {
       "feature": "transport_mode",
       "kind": "categorical",
       "value": "motorcycle",
-      "weight": 0.185284,
+      "weight": 0.0,
       "else_weight": 0.0
     },
     {
       "feature": "transport_mode",
       "kind": "categorical",
       "value": "bicycle",
-      "weight": 0.173229,
+      "weight": 0.0,
       "else_weight": 0.0
     },
     {
       "feature": "transport_mode",
       "kind": "categorical",
       "value": "walking",
-      "weight": 0.217448,
+      "weight": 0.0,
       "else_weight": 0.0
     },
     {
       "feature": "age_band",
       "kind": "categorical",
       "value": "16-24",
-      "weight": 0.135461,
+      "weight": 0.0,
       "else_weight": 0.0
     },
     {
       "feature": "age_band",
       "kind": "categorical",
       "value": "25-34",
-      "weight": -0.053123,
+      "weight": -0.107727,
       "else_weight": 0.0
     },
     {
       "feature": "age_band",
       "kind": "categorical",
       "value": "35-44",
-      "weight": -0.022817,
+      "weight": 0.0,
       "else_weight": 0.0
     },
     {
       "feature": "age_band",
       "kind": "categorical",
       "value": "45-54",
-      "weight": -0.025901,
+      "weight": 0.0,
       "else_weight": 0.0
     },
     {
       "feature": "age_band",
       "kind": "categorical",
       "value": "55-64",
-      "weight": -0.038581,
+      "weight": 0.0,
       "else_weight": 0.0
     },
     {
       "feature": "age_band",
       "kind": "categorical",
       "value": "65+",
-      "weight": 0.1826,
+      "weight": 0.0,
       "else_weight": 0.0
     },
     {
       "feature": "light_conditions",
       "kind": "categorical",
       "value": "daylight",
-      "weight": -0.239067,
+      "weight": -0.14581,
       "else_weight": 0.0
     },
     {
       "feature": "light_conditions",
       "kind": "categorical",
       "value": "dark_lit",
-      "weight": 0.183761,
+      "weight": -0.036239,
       "else_weight": 0.0
     },
     {
       "feature": "light_conditions",
       "kind": "categorical",
       "value": "dark_unlit",
-      "weight": 0.193015,
+      "weight": 0.085469,
       "else_weight": 0.0
     },
     {
       "feature": "light_conditions",
       "kind": "categorical",
       "value": "dark_unknown",
-      "weight": 0.039929,
+      "weight": -0.011146,
       "else_weight": 0.0
     },
     {
       "feature": "weather_conditions",
       "kind": "categorical",
       "value": "fine",
-      "weight": -0.13745,
+      "weight": 0.126462,
       "else_weight": 0.0
     },
     {
       "feature": "weather_conditions",
       "kind": "categorical",
       "value": "rain",
-      "weight": 0.201941,
+      "weight": 0.012276,
       "else_weight": 0.0
     },
     {
       "feature": "weather_conditions",
       "kind": "categorical",
       "value": "snow",
-      "weight": 0.17112,
+      "weight": -0.042449,
       "else_weight": 0.0
     },
     {
       "feature": "weather_conditions",
       "kind": "categorical",
       "value": "fog",
-      "weight": 0.319728,
+      "weight": 0.024791,
       "else_weight": 0.0
     },
     {
       "feature": "weather_conditions",
       "kind": "categorical",
       "value": "wind",
-      "weight": -0.060755,
+      "weight": 0.0,
       "else_weight": 0.0
     },
     {
       "feature": "weather_conditions",
       "kind": "categorical",
       "value": "other",
-      "weight": -0.316946,
+      "weight": -0.228806,
       "else_weight": 0.0
     },
     {
       "feature": "road_surface_conditions",
       "kind": "categorical",
       "value": "dry",
-      "weight": -0.13745,
+      "weight": 0.092506,
       "else_weight": 0.0
     },
     {
       "feature": "road_surface_conditions",
       "kind": "categorical",
       "value": "wet",
-      "weight": 0.200906,
+      "weight": 0.135821,
       "else_weight": 0.0
     },
     {
       "feature": "road_surface_conditions",
       "kind": "categorical",
       "value": "snow",
-      "weight": 0.15619,
+      "weight": -0.025744,
       "else_weight": 0.0
     },
     {
       "feature": "road_surface_conditions",
       "kind": "categorical",
       "value": "flood",
-      "weight": 0.015945,
+      "weight": 0.002367,
       "else_weight": 0.0
     },
     {
       "feature": "road_surface_conditions",
       "kind": "categorical",
       "value": "other",
-      "weight": -0.057953,
+      "weight": -0.312676,
       "else_weight": 0.0
     },
     {
       "feature": "road_type",
       "kind": "categorical",
       "value": "single_carriageway",
-      "weight": 0.210614,
+      "weight": 0.464402,
       "else_weight": 0.0
     },
     {
       "feature": "road_type",
       "kind": "categorical",
       "value": "dual_carriageway",
-      "weight": -0.028724,
+      "weight": 0.091227,
       "else_weight": 0.0
     },
     {
       "feature": "road_type",
       "kind": "categorical",
       "value": "roundabout",
-      "weight": 0.014858,
+      "weight": -0.130106,
       "else_weight": 0.0
     },
     {
       "feature": "road_type",
       "kind": "categorical",
       "value": "one_way",
-      "weight": 0.040804,
+      "weight": 0.109266,
       "else_weight": 0.0
     },
     {
       "feature": "road_type",
       "kind": "categorical",
       "value": "slip_road",
-      "weight": -0.059914,
+      "weight": -0.16903,
       "else_weight": 0.0
     },
     {
       "feature": "road_type",
       "kind": "categorical",
       "value": "unknown",
-      "weight": 0.0,
+      "weight": -0.473486,
       "else_weight": 0.0
     },
     {
       "feature": "junction_detail",
       "kind": "categorical",
       "value": "not_at_junction",
-      "weight": -0.054066,
+      "weight": -0.003413,
       "else_weight": 0.0
     },
     {
       "feature": "junction_detail",
       "kind": "categorical",
       "value": "roundabout",
-      "weight": -0.037144,
+      "weight": 0.0,
       "else_weight": 0.0
     },
     {
       "feature": "junction_detail",
       "kind": "categorical",
       "value": "t_junction",
-      "weight": 0.161677,
+      "weight": 0.0,
       "else_weight": 0.0
     },
     {
       "feature": "junction_detail",
       "kind": "categorical",
       "value": "crossroads",
-      "weight": 0.176196,
+      "weight": 0.0,
       "else_weight": 0.0
     },
     {
       "feature": "junction_detail",
       "kind": "categorical",
       "value": "private_drive",
-      "weight": -0.110054,
+      "weight": 0.0,
       "else_weight": 0.0
     },
     {
       "feature": "junction_detail",
       "kind": "categorical",
       "value": "other",
-      "weight": 0.041028,
+      "weight": -0.104313,
       "else_weight": 0.0
     },
     {
       "feature": "speed_limit",
       "kind": "numeric",
-      "weight": 0.291,
-      "center": 36.8636,
-      "scale": 12.9185,
+      "weight": 0.204161,
+      "center": 35.9478,
+      "scale": 14.2286,
       "missing_weight": 0.0
     }
   ],
   "metrics": {
-    "n": 11860,
-    "base_rate": 0.3598,
-    "threshold": 0.29,
-    "recall": 0.8317,
-    "precision": 0.4183,
-    "f1": 0.5566,
-    "roc_auc": 0.6613,
-    "pr_auc": 0.5198,
-    "brier": 0.2131,
+    "n": 101525,
+    "base_rate": 0.2624,
+    "threshold": 0.22,
+    "recall": 0.7873,
+    "precision": 0.2855,
+    "f1": 0.4191,
+    "roc_auc": 0.5809,
+    "pr_auc": 0.3287,
+    "brier": 0.1903,
     "confusion": {
-      "tn": 2657,
-      "fp": 4936,
-      "fn": 718,
-      "tp": 3549
+      "tn": 22394,
+      "fp": 52487,
+      "fn": 5668,
+      "tp": 20976
     }
   },
-  "demo": true,
+  "demo": false,
   "notes": "Linear scorecard. Score with sigmoid(a*(intercept+sum(terms)) + b). Predicts the probability that an injury would be serious or fatal if a collision happened in these conditions - never that a collision will happen."
 }
