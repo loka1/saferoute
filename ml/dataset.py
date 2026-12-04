@@ -113,7 +113,8 @@ def load_stats19(collisions_csv: str | Path, vehicle_csv: str | Path | None = No
     frame["hour"] = pd.to_numeric(frame["time"].astype(str).str.slice(0, 2), errors="coerce")
     frame = frame.dropna(subset=["hour"])
     frame["hour"] = frame["hour"].astype(int).clip(0, 23)
-    frame["day_of_week"] = frame["date"].dt.isoweekday()
+    # dt.weekday is Monday=0; STATS19 / our schema use ISO Monday=1..Sunday=7
+    frame["day_of_week"] = frame["date"].dt.weekday + 1
     frame["month"] = frame["date"].dt.month
     frame["year"] = frame["date"].dt.year
 
